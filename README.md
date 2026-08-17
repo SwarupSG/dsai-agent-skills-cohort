@@ -1,6 +1,6 @@
 # Data Science and AI Skill Library
 
-Eleven reusable skills for working with AI coding assistants: testing an idea before you commit to it, instructing an assistant so it produces the right thing, and keeping your development work under control. A separate set of eleven skills, [the build pipeline](build-pipeline-skills/README.md), carries a single app from idea to working code.
+Eleven reusable skills for working with AI coding assistants: testing an idea before you commit to it, instructing an assistant so it produces the right thing, and keeping your development work under control. A separate set of eleven skills, [the build pipeline](#the-build-pipeline--eleven-skills-that-run-in-order), carries a single app from idea to working code.
 
 ## What a skill is
 
@@ -25,7 +25,7 @@ Pick the destination that matches the tool you use. The commands are otherwise i
 **macOS and Linux** — shown for OpenCode; swap the destination if you use one of the others.
 
 ```bash
-git clone https://github.com/<your-org>/dsai-skill-library.git
+git clone https://github.com/SwarupSG/dsai-agent-skills-cohort.git
 ```
 
 ```bash
@@ -33,13 +33,13 @@ mkdir -p ~/.config/opencode/skills
 ```
 
 ```bash
-cp -R dsai-skill-library/skills/* dsai-skill-library/build-pipeline-skills/skills/* ~/.config/opencode/skills/
+cp -R dsai-agent-skills-cohort/skills/* dsai-agent-skills-cohort/build-pipeline-skills/skills/* ~/.config/opencode/skills/
 ```
 
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/<your-org>/dsai-skill-library.git
+git clone https://github.com/SwarupSG/dsai-agent-skills-cohort.git
 ```
 
 ```powershell
@@ -47,7 +47,7 @@ New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.config\opencode\ski
 ```
 
 ```powershell
-Copy-Item -Recurse -Force dsai-skill-library\skills\*, dsai-skill-library\build-pipeline-skills\skills\* "$env:USERPROFILE\.config\opencode\skills\"
+Copy-Item -Recurse -Force dsai-agent-skills-cohort\skills\*, dsai-agent-skills-cohort\build-pipeline-skills\skills\* "$env:USERPROFILE\.config\opencode\skills\"
 ```
 
 To confirm the install worked, count the folders — you should have twenty-two. Then start a new conversation with your assistant and say: *"grill me on this idea — a mobile app that reminds people to water their plants."* If the `stress-test-my-thinking` skill loads and starts asking you questions one at a time, the library is working.
