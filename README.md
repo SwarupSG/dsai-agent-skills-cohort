@@ -18,22 +18,31 @@ Pick the destination that matches the tool you use. The commands are otherwise i
 
 | Your tool | Copy the skills into |
 | --- | --- |
-| OpenCode | `~/.config/opencode/skills/` |
+| OpenCode, Codex, Gemini CLI (command line interface), or Copilot in Visual Studio Code | `~/.agents/skills/` |
 | Claude Code | `~/.claude/skills/` |
-| Both | `~/.claude/skills/` — OpenCode reads that folder too |
+| More than one of the above | `~/.agents/skills/`, then add one link for Claude Code |
 
-**macOS and Linux** — shown for OpenCode; swap the destination if you use one of the others.
+`~/.agents/skills/` is the vendor-neutral folder, and it is the one this course uses. Four of
+the five tools read it. Claude Code is the one that does not, and one link reaches it without a
+second copy of the files:
+
+```bash
+mkdir -p ~/.claude/skills
+ln -s ~/.agents/skills/<skill-name> ~/.claude/skills/<skill-name>
+```
+
+**macOS and Linux** — shown for the neutral folder; swap the destination if you use one of the others.
 
 ```bash
 git clone https://github.com/SwarupSG/dsai-agent-skills-cohort.git
 ```
 
 ```bash
-mkdir -p ~/.config/opencode/skills
+mkdir -p ~/.agents/skills
 ```
 
 ```bash
-cp -R dsai-agent-skills-cohort/skills/* dsai-agent-skills-cohort/build-pipeline-skills/skills/* ~/.config/opencode/skills/
+cp -R dsai-agent-skills-cohort/skills/* dsai-agent-skills-cohort/build-pipeline-skills/skills/* ~/.agents/skills/
 ```
 
 **Windows (PowerShell)**
@@ -43,14 +52,22 @@ git clone https://github.com/SwarupSG/dsai-agent-skills-cohort.git
 ```
 
 ```powershell
-New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.config\opencode\skills"
+New-Item -ItemType Directory -Force -Path "$env:USERPROFILE\.agents\skills"
 ```
 
 ```powershell
-Copy-Item -Recurse -Force dsai-agent-skills-cohort\skills\*, dsai-agent-skills-cohort\build-pipeline-skills\skills\* "$env:USERPROFILE\.config\opencode\skills\"
+Copy-Item -Recurse -Force dsai-agent-skills-cohort\skills\*, dsai-agent-skills-cohort\build-pipeline-skills\skills\* "$env:USERPROFILE\.agents\skills\"
 ```
 
-To confirm the install worked, count the folders — you should have twenty-two. Then start a new conversation with your assistant and say: *"grill me on this idea — a mobile app that reminds people to water their plants."* If the `stress-test-my-thinking` skill loads and starts asking you questions one at a time, the library is working.
+To confirm the install worked, run the check script in this repository. It prints how many
+skills are visible from the folder you are in, and which instruction file your assistant reads
+there. It works on macOS, on Linux, and in the Windows Subsystem for Linux.
+
+```bash
+sh dsai-agent-skills-cohort/check-skills.sh
+```
+
+You should have twenty-two skills. Then start a new conversation with your assistant and say: *"grill me on this idea — a mobile app that reminds people to water their plants."* If the `stress-test-my-thinking` skill loads and starts asking you questions one at a time, the library is working.
 
 To update later, pull the repository and run the copy command again.
 
