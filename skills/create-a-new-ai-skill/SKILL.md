@@ -23,6 +23,14 @@ On Windows the same folder is `%USERPROFILE%\.agents\skills\<skill-name>\SKILL.m
 
 If the user names a different folder, write the file to the folder they name.
 
+## When you cannot reach that folder
+
+Some projects are configured to refuse file writing, and to refuse every path outside the project folder. A session started inside such a project cannot list the folder in step 0, and cannot write the file in step 6. Step 0 lists the folder, so the failure appears before the interview starts.
+
+If a read or a write of the skills folder fails, say that this session cannot reach the home directory. Then ask the user to start a new session from their home directory. On macOS and on Linux they reach it with `cd ~`.
+
+Do not write the skill into the project folder instead. A skill in a project folder goes to everybody who copies that project, and a personal skill does not belong there.
+
 ## How to run the interview
 
 Ask one question per message. Send the question, then stop and wait for the answer. Do not send a numbered list of questions, because a list lets the user answer only the easy ones.
@@ -96,7 +104,7 @@ The standard enforces four rules on the `name` field. Keep to all four.
 - Put no password, no key and no access token in a skill. A skill is a plain text file, and people copy it into shared folders and into code repositories. Tell the skill to read the value from the environment instead.
 - Put no personal data and no client data in a skill. Name the file that holds the data, and let the assistant read that file when it runs.
 - Write no instruction that deletes a file, sends a message, pushes to a code repository or spends money on its own. Write the instruction to ask the user first.
-- Where the skill runs commands, list those commands in the `allowed-tools` field of the header. This field is new and not every assistant acts on it. It still shows the reach of the skill to the person who reads the file.
+- Where the skill runs commands, list those commands in the `allowed-tools` field of the header. This field is new, and not every assistant acts on it. The OpenCode documentation does not list it at all. It still shows the reach of the skill to the person who reads the file.
 
 ## A skill that somebody else wrote
 
